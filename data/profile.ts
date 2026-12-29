@@ -2,7 +2,7 @@ export const profile = {
   name: "Lalit Wagh",
   role: "Software Engineer",
   resume:
-    "https://drive.google.com/file/d/1e5SoCzWR_4HLxFmvEa7A1GlgtLX7A7Ef/view?usp=drive_link",
+    "https://drive.google.com/file/d/1AsAW1tq8VPKBBvCFpZad3wfpvOXMVnDd/view?usp=sharing",
   location: "Thane, India",
   email: "lalitwagh2804@gmail.com",
   github: "https://github.com/LalitWagh34",
