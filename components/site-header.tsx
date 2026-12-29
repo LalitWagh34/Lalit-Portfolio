@@ -16,10 +16,19 @@ export function SiteHeader() {
     let rafId = 0;
     function updateActive() {
       rafId = 0;
-      const anchor = window.scrollY + Math.min(220, window.innerHeight * 0.28);
+      const scrollHeight = Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight,
+      );
+      if (window.innerHeight + window.scrollY >= scrollHeight - 40) {
+        const last = "#" + sections[sections.length - 1].id;
+        setActive((prev) => (prev === last ? prev : last));
+        return;
+      }
+      const anchor = Math.min(320, window.innerHeight * 0.4);
       let current = sections[0];
       for (const section of sections) {
-        if (section.offsetTop <= anchor) {
+        if (section.getBoundingClientRect().top <= anchor) {
           current = section;
         }
       }
@@ -29,13 +38,41 @@ export function SiteHeader() {
     function onScroll() {
       if (!rafId) rafId = window.requestAnimationFrame(updateActive);
     }
+    function lockSectionIfVisible(id: string) {
+      const target = "#" + id;
+      setActive(target);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            setActive(target);
+            return;
+          }
+        }
+        updateActive();
+      });
+    }
+    function onOssTabChange() {
+      lockSectionIfVisible("open-source");
+    }
+    function onSectionFilterChange(event: Event) {
+      const id = (event as CustomEvent<{ id?: string }>).detail?.id;
+      if (id) lockSectionIfVisible(id);
+    }
     updateActive();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("oss-tab-change", onOssTabChange);
+    window.addEventListener("section-filter-change", onSectionFilterChange);
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("oss-tab-change", onOssTabChange);
+      window.removeEventListener("section-filter-change", onSectionFilterChange);
     };
   }, []);
   return (

@@ -170,7 +170,10 @@ export function OpenSourceSection() {
                 role="radio"
                 aria-checked={active}
                 className={active ? "oss-tab is-active" : "oss-tab"}
-                onClick={() => setTab(item.id)}
+                onClick={() => {
+                  setTab(item.id);
+                  window.dispatchEvent(new Event("oss-tab-change"));
+                }}
               >
                 {item.label} <span>{item.count}</span>
               </button>
