@@ -33,21 +33,26 @@ export function SkillIcon({ skill }: { skill: Skill }) {
         <img
           src={skill.logo}
           alt=""
-          width={22}
-          height={22}
-          loading="lazy"
+          width={24}
+          height={24}
           decoding="async"
           className={skill.monochrome ? "monochrome-logo" : undefined}
         />
       ) : (
-        <Icon size={21} strokeWidth={1.6} />
+        <Icon size={22} strokeWidth={1.85} />
       )}
     </span>
   );
 }
-export function SkillBadge({ skill }: { skill: Skill }) {
+export function SkillBadge({
+  skill,
+  spanFull = false,
+}: {
+  skill: Skill;
+  spanFull?: boolean;
+}) {
   return (
-    <li className="skill-badge">
+    <li className={spanFull ? "skill-badge skill-badge-span" : "skill-badge"}>
       <SkillIcon skill={skill} />
       <span>{skill.name}</span>
     </li>
