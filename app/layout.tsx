@@ -7,6 +7,7 @@ import "./showcase.css";
 import "./project-tilt.css";
 import "./project-cards.css";
 import "./interactions.css";
+import "./open-source.css";
 export const metadata: Metadata = {
   title: "Lalit Wagh — Developer & Builder",
   description:

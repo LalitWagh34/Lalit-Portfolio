@@ -31,7 +31,10 @@ export function ContactSection() {
           <a className="button button-primary" href={"mailto:" + profile.email}>
             <Mail size={16} /> Say hello <ArrowUpRight size={16} />
           </a>
-          <button className="button button-secondary" onClick={copy}>
+          <button
+            className="button button-secondary copy-email-button"
+            onClick={copy}
+          >
             {copied ? <Check size={15} /> : <Copy size={15} />}{" "}
             {copied ? "Copied!" : "Copy email"}
           </button>

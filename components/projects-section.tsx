@@ -58,11 +58,22 @@ function ProjectCard({
           >
             View project <ArrowUpRight size={16} />
           </button>
+          {project.live && (
+            <a
+              className="project-action pressable"
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={project.name + " live demo"}
+            >
+              Live <ArrowUpRight size={14} />
+            </a>
+          )}
           <a
             className="project-action pressable"
             href={profile.github + "/" + project.repo}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label={project.name + " source code"}
           >
             <Github size={16} /> Source

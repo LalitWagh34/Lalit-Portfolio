@@ -219,10 +219,10 @@ h1 > span,
 }
 .skill-badge {
   font-size: 15px;
-  line-height: 1.5;
-  padding: 12px 10px;
+  line-height: 1.4;
+  padding: 10px 10px;
   gap: 10px;
-  min-height: 54px;
+  min-height: 64px;
 }
 .skill-badge > span:last-child {
   min-width: 0;

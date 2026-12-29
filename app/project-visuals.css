@@ -157,15 +157,16 @@
   border-radius: 2px;
 }
 .search-stage {
-  background: #dfe7e0;
+  background: #141715;
   padding: 27px 29px;
 }
 .search-window {
-  background: #202b25;
+  background: #1c221e;
   width: 100%;
+  border: 1px solid #2f3b33;
   border-radius: 7px;
   color: #c2cebd;
-  box-shadow: 0 15px 25px #24372a25;
+  box-shadow: 0 15px 25px #00000045;
   transition: transform 0.3s;
 }
 .window-head {
@@ -229,7 +230,9 @@
   color: #a6b8a1;
 }
 .search-stage .visual-caption {
-  background: #dfe7e0dd;
+  background: #111719df;
+  color: #c7d7d1;
+  border: 1px solid #ffffff18;
 }
 .tracker-stage {
   background: #eee8e0;

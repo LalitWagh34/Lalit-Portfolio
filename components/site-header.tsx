@@ -9,19 +9,34 @@ export function SiteHeader() {
   const navRef = useRef<HTMLElement>(null);
   useNavigationIndicator(navRef, active, open);
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive("#" + entry.target.id);
+    const sections = navigation
+      .map((item) => document.querySelector<HTMLElement>(item.href))
+      .filter((el): el is HTMLElement => el !== null);
+    if (!sections.length) return;
+    let rafId = 0;
+    function updateActive() {
+      rafId = 0;
+      const anchor = window.scrollY + Math.min(220, window.innerHeight * 0.28);
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.offsetTop <= anchor) {
+          current = section;
         }
-      },
-      { rootMargin: "-20% 0px -55% 0px" },
-    );
-    navigation.forEach((item) => {
-      const el = document.querySelector(item.href);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+      }
+      const next = "#" + current.id;
+      setActive((prev) => (prev === next ? prev : next));
+    }
+    function onScroll() {
+      if (!rafId) rafId = window.requestAnimationFrame(updateActive);
+    }
+    updateActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
   return (
     <header className="site-header">

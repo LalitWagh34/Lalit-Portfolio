@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { LinkButton, Tags } from "./ui";
+import { HnswDemo } from "./hnsw-demo";
 export function ProjectDialog({
   project,
   onClose,
@@ -64,6 +65,7 @@ export function ProjectDialog({
             <h3>Built with</h3>
             <Tags items={project.tags} />
           </div>
+          {project.id === "hnsw" && <HnswDemo />}
           {project.screenshot && (
             <Image
               className="dialog-screenshot"

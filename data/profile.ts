@@ -13,6 +13,7 @@ export const profile = {
 export const navigation = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
+  { label: "Open Source", href: "#open-source" },
   { label: "Skills", href: "#skills" },
   { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },

@@ -23,10 +23,33 @@ export function Hero() {
           Engineering student at MANIT Bhopal. 
         </p>
         <p>
-          I build full-stack applications, backend systems, real-time applications, and AI-powered products. My interests lie in Full Stack Systems,  AI , particularly <strong>System design</strong>,<strong>Machine learning</strong>, and <strong>LLMs</strong>.    
-          
-          
+          I build full-stack applications, backend systems, real-time
+          applications, and AI-powered products. My interests lie in Full Stack
+          Systems, AI, particularly <strong>System design</strong>,{" "}
+          <strong>Machine learning</strong>, and <strong>LLMs</strong>.
         </p>
+        <div className="hero-stats" aria-label="Key milestones">
+          <div className="hero-stat">
+            <strong>3</strong>
+            <span>Merged OSS PRs</span>
+            <small>4 more in review</small>
+          </div>
+          <div className="hero-stat">
+            <strong>500+</strong>
+            <span>DSA problems</span>
+            <small>1680 LeetCode</small>
+          </div>
+          <div className="hero-stat">
+            <strong>8.63</strong>
+            <span>B.E. CGPA</span>
+            <small>Mumbai University</small>
+          </div>
+          <div className="hero-stat">
+            <strong>AIR 7402</strong>
+            <span>GATE CSE 2026</span>
+            <small>MANIT Bhopal M.Tech</small>
+          </div>
+        </div>
         <div className="hero-actions">
           <LinkButton external href={profile.resume}>
             View resume

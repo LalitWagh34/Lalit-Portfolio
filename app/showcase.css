@@ -76,9 +76,10 @@
 }
 .hero-visual {
   height: 470px;
+  margin-bottom: 52px;
 }
 .hero-profile-chip {
-  bottom: -64px;
+  bottom: -90px;
   padding: 8px 18px 8px 8px;
 }
 .hero-profile-chip > img {
@@ -244,14 +245,14 @@
 @media (max-width: 760px) {
   .hero-visual {
     height: 440px;
-    margin-bottom: 90px;
+    margin-bottom: 112px;
   }
   .project-screenshot {
     height: auto;
     aspect-ratio: 16 / 10;
   }
   .hero-profile-chip {
-    bottom: -75px;
+    bottom: -96px;
   }
   .coordinate-top {
     top: 5px;

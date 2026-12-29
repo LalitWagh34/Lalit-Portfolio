@@ -64,7 +64,7 @@ export const skillGroups: SkillGroup[] = [
       brand("MongoDB", "mongodb"),
       brand("Redis", "redis"),
       brand("Prisma", "prisma", true),
-      { name: "BullMQ", logo: "/skills/bullmq.png" },
+      { name: "BullMQ", symbol: "queue" },
       { name: "Pub/Sub", symbol: "pubsub" },
     ],
   },
