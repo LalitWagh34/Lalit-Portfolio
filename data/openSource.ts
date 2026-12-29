@@ -21,12 +21,12 @@ export const orgAvatars: Record<
 > = {
   neomjs: {
     name: "neomjs",
-    avatar: "https://github.com/neomjs.png?size=64",
+    avatar: "/orgs/neomjs.png",
     url: "https://github.com/neomjs",
   },
   "traceroot-ai": {
     name: "traceroot-ai",
-    avatar: "https://github.com/traceroot-ai.png?size=64",
+    avatar: "/orgs/traceroot-ai.png",
     url: "https://github.com/traceroot-ai",
   },
 };

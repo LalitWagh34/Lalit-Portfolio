@@ -53,7 +53,7 @@
 }
 .compact-project-actions {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   margin-top: auto;
   padding-top: 20px;
   align-items: center;
@@ -62,17 +62,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 5px;
   min-height: 42px;
-  padding: 9px 12px;
-  font-size: 13px;
+  padding: 9px 10px;
+  font-size: 12.5px;
   line-height: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
   border: 1px solid #ffffff18;
   border-radius: 7px;
   background: #292927;
 }
 .project-action-primary {
   flex: 1;
+  min-width: 0;
   color: var(--project-accent);
   border-color: color-mix(in srgb, var(--project-accent) 25%, transparent);
   background: #262624;
